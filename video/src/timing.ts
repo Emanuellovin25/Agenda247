@@ -5,14 +5,15 @@ const TAIL = 14; // pauză după frază
 const MIN = 66; // 2,2 s
 const LAST_HOLD = 90; // ultimul cadru rămâne 3 s pe ecran
 
-export type ShotTiming = { from: number; len: number; speech: number; file: string };
+export type Word = { text: string; start: number; end: number };
+export type ShotTiming = { from: number; len: number; speech: number; file: string; words?: Word[] };
 
 export const TIMINGS: ShotTiming[] = (() => {
   let from = 0;
   return audio.map((a, i) => {
     const isLast = i === audio.length - 1;
     const len = isLast ? Math.max(LAST_HOLD, a.frames + VO_DELAY + TAIL) : Math.max(MIN, a.frames + VO_DELAY + TAIL);
-    const t = { from, len, speech: a.frames, file: a.file };
+    const t: ShotTiming = { from, len, speech: a.frames, file: a.file, words: (a as { words?: Word[] }).words };
     from += len;
     return t;
   });

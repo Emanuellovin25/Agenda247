@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { C, FONT } from "../theme";
+import { BG, C, FONT } from "../theme";
 import type { Line } from "../script";
+import type { Word } from "../timing";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -21,9 +22,94 @@ export const Scene: React.FC<{ bg?: string; children: React.ReactNode; style?: R
   bg = C.bg,
   children,
   style,
-}) => (
-  <AbsoluteFill style={{ background: bg, fontFamily: FONT, overflow: "hidden", ...style }}>{children}</AbsoluteFill>
+}) => {
+  const dark = bg === BG.night || /^linear-gradient\(180deg, #0f4a52/.test(bg);
+  return (
+    <AbsoluteFill style={{ background: bg, fontFamily: FONT, overflow: "hidden", ...style }}>
+      <Aurora dark={dark} />
+      {children}
+      <Grain dark={dark} />
+    </AbsoluteFill>
+  );
+};
+
+/** Soft blurred colour fields drifting behind everything: the ground has depth and never stands still. */
+const Aurora: React.FC<{ dark: boolean }> = ({ dark }) => {
+  const frame = useCurrentFrame();
+  const blobs = dark
+    ? [
+        { x: 260, y: 520, r: 720, c: "rgba(60,200,180,.20)", sx: 0.011, sy: 0.008 },
+        { x: 860, y: 1380, r: 820, c: "rgba(16,120,130,.30)", sx: 0.008, sy: 0.012 },
+        { x: 540, y: 980, r: 520, c: "rgba(155,230,217,.10)", sx: 0.014, sy: 0.01 },
+      ]
+    : [
+        { x: 180, y: 380, r: 760, c: "rgba(60,200,180,.22)", sx: 0.01, sy: 0.007 },
+        { x: 920, y: 1460, r: 880, c: "rgba(6,82,92,.14)", sx: 0.007, sy: 0.011 },
+        { x: 820, y: 640, r: 520, c: "rgba(155,230,217,.32)", sx: 0.013, sy: 0.009 },
+      ];
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {blobs.map((b, i) => {
+        const x = b.x + Math.sin(frame * b.sx + i * 2) * 90;
+        const y = b.y + Math.cos(frame * b.sy + i) * 70;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x - b.r / 2,
+              top: y - b.r / 2,
+              width: b.r,
+              height: b.r,
+              borderRadius: "50%",
+              background: `radial-gradient(circle, ${b.c} 0%, transparent 68%)`,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** A fine film grain over the frame, so flat grounds read as a photographed space. */
+const grainSvg = encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>',
 );
+const Grain: React.FC<{ dark: boolean }> = ({ dark }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        pointerEvents: "none",
+        backgroundImage: `url("data:image/svg+xml,${grainSvg}")`,
+        backgroundPosition: `${(frame * 37) % 220}px ${(frame * 53) % 220}px`,
+        opacity: dark ? 0.07 : 0.05,
+        mixBlendMode: "overlay",
+      }}
+    />
+  );
+};
+
+/** Holds a flat layer (cards, UI) in 3D space: tipped back and turning slowly across the shot. */
+export const Tilt: React.FC<{ children: React.ReactNode; x?: [number, number]; y?: [number, number]; len?: number; origin?: string }> = ({
+  children,
+  x = [9, 4],
+  y = [-10, 7],
+  len = 90,
+  origin = "50% 45%",
+}) => {
+  const frame = useCurrentFrame();
+  const k = interpolate(frame, [0, len], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const rx = x[0] + (x[1] - x[0]) * k;
+  const ry = y[0] + (y[1] - y[0]) * k;
+  return (
+    <AbsoluteFill style={{ perspective: 1900, perspectiveOrigin: "50% 40%" }}>
+      <AbsoluteFill style={{ transformStyle: "preserve-3d", transformOrigin: origin, transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 
 /** Small entrance on every cut so cuts feel snappy, not jumpy. */
 export const CutIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -41,11 +127,29 @@ const SpeakerIcon: React.FC<{ color: string }> = ({ color }) => (
   </svg>
 );
 
-/** Burned-in caption, revealed word by word over the shot. */
-export const Caption: React.FC<{ line: Line; start?: number; speech?: number }> = ({ line, start = 2, speech = 60 }) => {
+const KEY_WORDS = /^(Ximena|IA|urgencias|Google|Calendar|cita|celular|domingo|24\/7|gratis|precios)[.,:!?…]*$/i;
+
+/** Burned-in caption: each word lights up when the voice says it (ElevenLabs word timings in audio.json);
+    without timings, revealed evenly over the line. */
+export const Caption: React.FC<{ line: Line; start?: number; speech?: number; words?: Word[] }> = ({ line, start = 2, speech = 60, words: said }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const words = line.text.split(" ");
   const reveal = interpolate(frame, [start, start + speech * 0.95], [0.6, words.length], clamp);
+  const t = (frame - start) / fps;
+  // a written word maps to the spoken one at the same place ("24/7" is read as two words)
+  const at = (i: number) => (said && said.length ? said[Math.min(said.length - 1, Math.floor((i * said.length) / words.length))].start : null);
+  const opacity = (i: number) => {
+    const s = at(i);
+    return s === null ? interpolate(reveal, [i, i + 0.6], [0.28, 1], clamp) : interpolate(t, [s - 0.04, s + 0.12], [0.28, 1], clamp);
+  };
+  // the word being said rises a touch and settles; key words keep the teal once said
+  const pop = (i: number) => {
+    const s = at(i);
+    if (s === null) return 0;
+    return interpolate(t, [s - 0.04, s + 0.08, s + 0.28], [0, 1, 0], clamp);
+  };
+  const key = (w: string) => KEY_WORDS.test(w);
   const isX = line.speaker === "ximena";
   const enter = interpolate(frame, [0, 8], [24, 0], { ...clamp, easing: ease });
   return (
@@ -72,14 +176,16 @@ export const Caption: React.FC<{ line: Line; start?: number; speech?: number }> 
         )}
         <div
           style={{
-            maxWidth: 940,
-            padding: "26px 40px 30px",
-            borderRadius: 34,
-            background: isX ? "rgba(6, 82, 92, 0.92)" : "rgba(6, 28, 32, 0.82)",
+            maxWidth: 900,
+            padding: "22px 36px 26px",
+            borderRadius: 30,
+            background: isX ? "rgba(6, 82, 92, 0.78)" : "rgba(6, 28, 32, 0.62)",
+            backdropFilter: "blur(18px) saturate(1.3)",
+            border: "1.5px solid rgba(155,230,217,.18)",
             color: C.white,
             fontFamily: FONT,
-            fontSize: 60,
-            lineHeight: 1.18,
+            fontSize: 54,
+            lineHeight: 1.2,
             fontWeight: 600,
             textAlign: "center",
             letterSpacing: -0.5,
@@ -88,12 +194,24 @@ export const Caption: React.FC<{ line: Line; start?: number; speech?: number }> 
         >
           {isX && <span style={{ opacity: 0.9 }}>“</span>}
           {words.map((w, i) => {
-            const o = interpolate(reveal, [i, i + 0.6], [0.28, 1], clamp);
+            const o = opacity(i);
+            const p = pop(i);
+            const lit = key(w) && o > 0.9;
             return (
-              <span key={i} style={{ opacity: o }}>
-                {w}
+              <React.Fragment key={i}>
+                <span
+                  style={{
+                    display: "inline-block",
+                    opacity: o,
+                    color: lit ? C.glowSoft : undefined,
+                    transform: `translateY(${-6 * p}px) scale(${1 + 0.08 * p})`,
+                    textShadow: p > 0.05 ? `0 0 ${24 * p}px rgba(60,200,180,${0.55 * p})` : undefined,
+                  }}
+                >
+                  {w}
+                </span>
                 {i < words.length - 1 ? " " : ""}
-              </span>
+              </React.Fragment>
             );
           })}
           {isX && <span style={{ opacity: 0.9 }}>”</span>}

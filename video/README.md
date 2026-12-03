@@ -21,14 +21,40 @@ Randarea folosește Google Chrome din `/Applications` (vezi `remotion.config.ts`
 
 ## Vocea
 
-Vocea e generată cu edge-tts (gratuit), câte un fișier pe rând în `public/audio/`: naratorul cu `es-MX-JorgeNeural`, Ximena cu `es-MX-DaliaNeural`. Fiecare cadru durează cât fraza lui plus o pauză scurtă (minimum 2,2 s), calculat în `src/timing.ts`.
+Vocea e generată cu ElevenLabs (`eleven_multilingual_v2`), câte un fișier pe rând în `public/audio/`:
 
-După ce schimbi textul în `src/lines.json`:
+- **Ximena:** Ana María (feminină, accent mexican), `m7yTemJqdIqrcNleANfX`
+- **Narator:** Enrique Mondragón (masculină, accent mexican), `iDEmt5MnqUotdwCIVplo`
+
+Fiecare frază primește și frazele vecine ale aceluiași vorbitor (`previous_text` / `next_text`), ca intonația să curgă ca într-o singură lectură. ElevenLabs întoarce și momentul fiecărei litere: scriptul scrie timpii cuvintelor în `src/audio.json`, iar subtitrarea aprinde fiecare cuvânt când e rostit. Fiecare cadru durează cât fraza lui plus o pauză scurtă (minimum 2,2 s), calculat în `src/timing.ts`.
+
+Cheia și (opțional) alte voci stau în `video/.env`, care nu intră în git:
+
+```text
+ELEVENLABS_API_KEY=...
+XIMENA_VOICE_ID=...      # gol = Ana María
+NARRADOR_VOICE_ID=...    # gol = Enrique Mondragón
+```
+
+Cheia are nevoie de permisiunile Text to Speech și Voices (read). După ce schimbi textul în `src/lines.json`:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install edge-tts   # o singură dată
-.venv/bin/python scripts/tts.py
+python3 scripts/eleven.py          # toate frazele (≈ 720 de caractere din credite)
+python3 scripts/eleven.py 3 8      # doar rândurile 3 și 8
+python3 scripts/eleven.py --reprocess   # refă tăierea din voce/raw, fără credite
 npm run render
 ```
 
-Pentru vocea reală a lui Ximena din demo: înlocuiește `public/audio/03.mp3` cu înregistrarea, rulează din nou `scripts/tts.py` doar dacă ai schimbat textul, și actualizează `frames` pentru 03 în `src/audio.json` (durata în secunde × 30).
+Fișierele brute (sunetul netăiat și timpii literelor) rămân în `voce/raw/`, în afara git. Vechiul `scripts/tts.py` (edge-tts, gratuit) încă merge, dar scrie `audio.json` fără timpi pe cuvânt.
+
+## Muzica și efectele
+
+- **Muzica:** o piesă ElevenLabs Music (`music_v1`, 96 BPM) generată dintr-un plan pe secțiuni potrivit cadrelor: intro tensionat până apare Ximena (13,2 s), groove până la logo (47,4 s), apoi final. Originalul stă în `voce/music/eleven.mp3`. Piesa se stingea pe la 51 s, așa că `scripts/music_fit.py` repetă 2 măsuri din groove, tăiate pe bătaie, ca finalul să cadă pe ultimul cadru. Rezultatul e `public/music/bed.mp3`. Muzica scade automat sub voce (`musicVolume` din `src/sound.ts`).
+- **Efectele:** sintetizate local de `scripts/sound.py` în `public/sfx/` (apel, foșnet pe tăieturi, pop pe bife, notificare, sunet clar la Ximena și la logo, click). Ce efect cade pe ce cadru se schimbă în lista `CUES` din `src/sound.ts`.
+
+```bash
+/opt/homebrew/bin/python3.11 scripts/music_fit.py   # după ce se schimbă lungimea cadrelor
+/opt/homebrew/bin/python3.11 scripts/sound.py       # efectele (adaugă --music pentru un fundal sintetizat de rezervă)
+```
+
+Ambele scripturi au nevoie de numpy. Cheia ElevenLabs are nevoie și de permisiunea Music pentru o piesă nouă.

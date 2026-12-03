@@ -1,11 +1,11 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { C } from "../theme";
-import { Chip, Scene, clamp, ease, prog, usePop } from "../components/common";
+import { BG, C } from "../theme";
+import { Chip, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
 import { Stage3D, useRoundedBox } from "../components/three";
 
-const lightBg = `radial-gradient(110% 70% at 50% 35%, #ffffff 0%, ${C.bg} 55%, #e4ece9 100%)`;
+const lightBg = BG.light;
 
 /* ---------- Tooth ---------- */
 const Tooth: React.FC<{ rot: number }> = ({ rot }) => {
@@ -19,7 +19,11 @@ const Tooth: React.FC<{ rot: number }> = ({ rot }) => {
     const curve = new THREE.SplineCurve(pts);
     return new THREE.LatheGeometry(curve.getPoints(40), 64);
   }, []);
-  const mat = <meshPhysicalMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.22} roughness={0.22} clearcoat={1} clearcoatRoughness={0.08} />;
+  // glossy enamel: a faint glow from within, the studio in its clear coat, a pearl sheen at the edges
+  const mat = (
+    <meshPhysicalMaterial color="#e6e0d2" roughness={0.18} clearcoat={1} clearcoatRoughness={0.04}
+      iridescence={0.25} iridescenceIOR={1.3} sheen={0.5} sheenColor="#7fd6c6" envMapIntensity={0.9} />
+  );
   return (
     <group rotation={[0.25, rot, 0.08]}>
       <mesh geometry={crown} scale={[1, 1, 0.92]}>{mat}</mesh>
@@ -83,14 +87,7 @@ const ToothOrbit: React.FC<{ settle: boolean }> = ({ settle }) => {
   const cy = 760;
   // orbit angle; in the second shot the badges glide to fixed slots and turn into checks
   const base = settle ? 1.1 + prog(frame, 0, 18) * 0.0 : frame * 0.055;
-  return (
-    <>
-      <Stage3D cam={[0, 0, 4.4]}>
-        <group position={[0, 0.33, 0]} scale={0.52}>
-          <Tooth rot={frame * 0.025 + (settle ? 2.25 : 0)} />
-        </group>
-      </Stage3D>
-      {badges.map((b, i) => {
+  const els = badges.map((b, i) => {
         let a = base + (i * Math.PI * 2) / 3;
         let x = cx + Math.cos(a) * 380;
         let y = cy + Math.sin(a) * 120 - 20;
@@ -111,7 +108,7 @@ const ToothOrbit: React.FC<{ settle: boolean }> = ({ settle }) => {
         const checked = flip > 0.5;
         const s = 0.72 + depth * 0.38;
         const d = 190;
-        return (
+        return { back: depth <= 0.5, el: (
           <div
             key={b.kind}
             style={{
@@ -121,7 +118,7 @@ const ToothOrbit: React.FC<{ settle: boolean }> = ({ settle }) => {
               width: d,
               textAlign: "center",
               transform: `scale(${s})`,
-              zIndex: depth > 0.5 ? 3 : 1,
+              zIndex: depth > 0.5 ? 3 : 0,
               opacity: 0.55 + depth * 0.45,
             }}
           >
@@ -143,8 +140,19 @@ const ToothOrbit: React.FC<{ settle: boolean }> = ({ settle }) => {
             </div>
             <div style={{ fontSize: 40, fontWeight: 600, color: C.ink, marginTop: 14 }}>{b.label}</div>
           </div>
-        );
-      })}
+        ) };
+      });
+  // the badges behind the tooth are drawn before it, so it hides them as they pass
+  return (
+    <>
+      {els.filter((e) => e.back).map((e) => e.el)}
+      <AbsoluteFill style={{ background: "radial-gradient(22% 4% at 50% 66%, rgba(6,40,46,.22), rgba(6,40,46,0) 100%)", filter: "blur(6px)" }} />
+      <Stage3D cam={[0, 0, 4.4]}>
+        <group position={[0, 0.33, 0]} scale={0.6}>
+          <Tooth rot={frame * 0.025 + (settle ? 2.25 : 0)} />
+        </group>
+      </Stage3D>
+      {els.filter((e) => !e.back).map((e) => e.el)}
     </>
   );
 };
@@ -211,7 +219,7 @@ const Funnel: React.FC = () => {
     <group position={[0, 0.45, 0]} scale={0.55}>
       <mesh position={[0, 0.9, 0]}>
         <cylinderGeometry args={[1.05, 0.14, 1.1, 64, 1, true]} />
-        <meshPhysicalMaterial color="#cfe9e4" transparent opacity={0.28} roughness={0.05} side={THREE.DoubleSide} clearcoat={1} />
+        <meshPhysicalMaterial color="#cfe9e4" transparent opacity={0.34} roughness={0.03} side={THREE.DoubleSide} clearcoat={1} clearcoatRoughness={0.02} envMapIntensity={2.4} iridescence={0.35} />
       </mesh>
       <mesh position={[0, 1.45, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.05, 0.02, 16, 96]} />
@@ -354,6 +362,7 @@ export const S11: React.FC = () => {
   const chip = usePop(62);
   return (
     <Scene bg={lightBg}>
+      <Tilt x={[10, 4]} y={[-12, 6]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 150 }}>
         <div
           style={{
@@ -382,6 +391,7 @@ export const S11: React.FC = () => {
           <Chip style={{ background: C.green, color: C.white, border: "none" }}>✓ Paciente agendado</Chip>
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };
@@ -456,6 +466,7 @@ export const S13: React.FC = () => {
   const cy = sy + (ty - sy) * fly - Math.sin(fly * Math.PI) * 160;
   return (
     <Scene bg={lightBg}>
+      <Tilt x={[16, 9]} y={[8, -6]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 170 }}>
         <div style={{ position: "relative", width: 980, height: 900, background: C.white, borderRadius: 48, border: `2px solid ${C.line}`, boxShadow: "0 50px 100px -50px rgba(6,40,46,.4)" }}>
           <div style={{ position: "absolute", left: 40, top: 40, display: "flex", alignItems: "center", gap: 16, fontSize: 40, fontWeight: 600, color: C.deep }}>
@@ -528,6 +539,7 @@ export const S13: React.FC = () => {
           <Chip style={{ background: C.green, color: C.white, border: "none" }}>✓ Cita creada · Martes 10:00</Chip>
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };

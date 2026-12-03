@@ -23,6 +23,12 @@ export const C = {
   white: "#ffffff",
 };
 
+// Fundalurile comune: noaptea teal și ziua cu o tentă de mentă (nu alb gol)
+export const BG = {
+  night: `radial-gradient(120% 70% at 50% 38%, #0f434a 0%, ${C.night} 62%, #030f11 100%)`,
+  light: `radial-gradient(115% 72% at 50% 30%, #ffffff 0%, #eef6f4 42%, #cfe6e1 100%)`,
+};
+
 export const FPS = 30;
 export const SHOT = 90; // 3 s
 export const W = 1080;

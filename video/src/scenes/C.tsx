@@ -1,12 +1,12 @@
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C } from "../theme";
-import { Chip, Rings, Scene, clamp, ease, prog, usePop } from "../components/common";
+import { BG, C } from "../theme";
+import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
 import { Phone, Stage3D, useRoundedBox } from "../components/three";
 
-const nightBg = `radial-gradient(120% 70% at 50% 38%, #0d3a40 0%, ${C.night} 62%, #030f11 100%)`;
-const lightBg = `radial-gradient(110% 70% at 50% 35%, #ffffff 0%, ${C.bg} 55%, #e4ece9 100%)`;
+const nightBg = BG.night;
+const lightBg = BG.light;
 
 /* ---------- 14 · Phone on the instrument tray ---------- */
 const Tray: React.FC = () => {
@@ -37,11 +37,11 @@ const Tray: React.FC = () => {
 export const S14: React.FC = () => {
   const frame = useCurrentFrame();
   const on = prog(frame, 8, 14);
-  const camY = interpolate(frame, [0, 90], [2.0, 2.7], clamp);
-  const camZ = interpolate(frame, [0, 90], [3.2, 2.1], clamp);
+  const camY = interpolate(frame, [0, 90], [2.2, 2.8], clamp);
+  const camZ = interpolate(frame, [0, 90], [3.4, 2.6], clamp);
   return (
     <Scene bg={`radial-gradient(100% 70% at 50% 45%, #f4f7f7 0%, #d8e1e0 100%)`}>
-      <Stage3D cam={[0.2, camY, camZ]} lookAt={[0.15, 0, 0]} fov={38}>
+      <Stage3D cam={[0.3, camY, camZ]} lookAt={[0.3, 0, 0.1]} fov={38}>
         <Tray />
         <Phone position={[0.35, 0.07, 0.05]} rotation={[-Math.PI / 2, 0, 0.18]} scale={0.8} on={on} buzz={frame > 8 && frame < 60} notif={prog(frame, 12, 22)} screen="#13606a" />
       </Stage3D>
@@ -72,6 +72,7 @@ export const S15: React.FC = () => {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 120, color: C.white }}>
         <div style={{ fontSize: 210, fontWeight: 600, letterSpacing: -8, lineHeight: 1, opacity: 0.95 }}>10:42</div>
       </AbsoluteFill>
+      <Tilt x={[14, 6]} y={[10, -6]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 470 }}>
         <div
           style={{
@@ -117,6 +118,7 @@ export const S15: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };
@@ -140,6 +142,7 @@ export const S16: React.FC = () => {
   const moon = interpolate(t, [0.6, 0.85], [0, 1], clamp);
   return (
     <Scene bg={lightBg}>
+      <Tilt x={[10, 4]} y={[-10, 8]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 140 }}>
         <div style={{ position: "relative", width: 900, height: 520, borderRadius: 48, overflow: "hidden", background: `linear-gradient(180deg, ${skyTop}, ${skyBot})`, boxShadow: "0 40px 90px -40px rgba(6,40,46,.45)" }}>
           <div style={{ position: "absolute", left: 600, top: sunY, width: 130, height: 130, borderRadius: "50%", background: "#ffe08a", boxShadow: "0 0 80px 20px rgba(255,214,120,.6)", opacity: 1 - moon }} />
@@ -178,6 +181,7 @@ export const S16: React.FC = () => {
           })}
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };
@@ -191,7 +195,7 @@ export const S17: React.FC = () => {
     <Scene bg={nightBg}>
       <Rings x={540} y={990} color={C.glow} size={720} speed={45} />
       <Stage3D cam={[0, 0.1, z]} night>
-        <Phone position={[0, -0.1, 0]} rotation={[-0.25, 0.3, 0.05]} scale={0.78} on={1} wave={0.9} screen="#0e4a50" />
+        <Phone position={[0, -0.14, 0]} rotation={[-0.25, 0.3, 0.05]} scale={0.88} on={1} wave={0.9} screen="#0e4a50" />
       </Stage3D>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 150, color: C.white }}>
         <div style={{ opacity: zero, transform: `scale(${0.9 + 0.1 * zero})`, textAlign: "center" }}>

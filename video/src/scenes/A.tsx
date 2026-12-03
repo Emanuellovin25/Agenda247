@@ -1,11 +1,11 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C } from "../theme";
-import { Chip, Rings, Scene, clamp, ease, prog, usePop } from "../components/common";
+import { BG, C } from "../theme";
+import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
 import { Phone, Stage3D } from "../components/three";
 
-const nightBg = `radial-gradient(120% 70% at 50% 38%, #0d3a40 0%, ${C.night} 62%, #030f11 100%)`;
-const lightBg = `radial-gradient(110% 70% at 50% 35%, #ffffff 0%, ${C.bg} 55%, #e4ece9 100%)`;
+const nightBg = BG.night;
+const lightBg = BG.light;
 
 const Dot: React.FC<{ color: string; size?: number }> = ({ color, size = 18 }) => (
   <span style={{ width: size, height: size, borderRadius: "50%", background: color, display: "inline-block" }} />
@@ -20,7 +20,7 @@ export const S01: React.FC = () => {
     <Scene bg={nightBg}>
       <Rings x={540} y={1000} color={C.glow} size={900} />
       <Stage3D cam={[0, 0.2, z]} night>
-        <Phone position={[0, -0.12, 0]} rotation={[-0.3, 0.3, 0.1]} scale={0.82} on={0.75 + 0.25 * Math.abs(Math.sin(frame * 0.25))} buzz incoming />
+        <Phone position={[0, 0.04, 0]} rotation={[-0.3, 0.3, 0.1]} scale={0.84} on={0.75 + 0.25 * Math.abs(Math.sin(frame * 0.25))} buzz incoming />
       </Stage3D>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 170 }}>
         <Chip dark>
@@ -56,6 +56,7 @@ export const S02: React.FC = () => {
   const away = prog(frame, 52, 70);
   return (
     <Scene bg={nightBg}>
+      <Tilt x={[14, 6]} y={[-14, 8]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 150 }}>
         <div
           style={{
@@ -143,6 +144,7 @@ export const S02: React.FC = () => {
           })}
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };
@@ -241,7 +243,7 @@ export const S05: React.FC = () => {
         <div style={{ width: 760, height: 760, borderRadius: "50%", marginTop: -360, background: `radial-gradient(circle, ${C.glowSoft}55 0%, transparent 65%)` }} />
       </AbsoluteFill>
       <Stage3D cam={[0, 0, 4.6]}>
-        <Phone position={[0, 0.42 + bob, 0]} rotation={[0.06, ry, 0]} scale={0.78} on={1} wave={0.8} />
+        <Phone position={[0, 0.44 + bob, 0]} rotation={[0.06, ry, 0]} scale={0.86} on={1} wave={0.8} />
       </Stage3D>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 1110 }}>
         <div style={{ opacity: card, transform: `translateY(${(1 - card) * 30}px)`, textAlign: "center" }}>
@@ -269,6 +271,7 @@ export const S06: React.FC = () => {
   const hint = usePop(46);
   return (
     <Scene bg={lightBg}>
+      <Tilt x={[12, 4]} y={[12, -8]}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 440 }}>
         <div style={{ fontSize: 46, color: C.muted, fontWeight: 500, marginBottom: 40 }}>Tu recepcionista se llama…</div>
         <div
@@ -316,6 +319,7 @@ export const S06: React.FC = () => {
           <Chip>Escribe el nombre que quieras</Chip>
         </div>
       </AbsoluteFill>
+      </Tilt>
     </Scene>
   );
 };
