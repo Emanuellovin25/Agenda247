@@ -1,0 +1,21 @@
+import audio from "./audio.json";
+
+export const VO_DELAY = 4; // vocea începe la 4 cadre după tăietură
+const TAIL = 14; // pauză după frază
+const MIN = 66; // 2,2 s
+const LAST_HOLD = 90; // ultimul cadru rămâne 3 s pe ecran
+
+export type ShotTiming = { from: number; len: number; speech: number; file: string };
+
+export const TIMINGS: ShotTiming[] = (() => {
+  let from = 0;
+  return audio.map((a, i) => {
+    const isLast = i === audio.length - 1;
+    const len = isLast ? Math.max(LAST_HOLD, a.frames + VO_DELAY + TAIL) : Math.max(MIN, a.frames + VO_DELAY + TAIL);
+    const t = { from, len, speech: a.frames, file: a.file };
+    from += len;
+    return t;
+  });
+})();
+
+export const TOTAL = TIMINGS.reduce((s, t) => s + t.len, 0);

@@ -1,0 +1,165 @@
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { C } from "../theme";
+
+/** Full-frame 3D canvas with studio lights. Transparent, so CSS backgrounds show through. */
+export const Stage3D: React.FC<{
+  children: React.ReactNode;
+  cam?: [number, number, number];
+  fov?: number;
+  lookAt?: [number, number, number];
+  night?: boolean;
+}> = ({ children, cam = [0, 0, 5], fov = 35, lookAt = [0, 0, 0], night }) => {
+  const { width, height } = useVideoConfig();
+  return (
+    <ThreeCanvas
+      width={width}
+      height={height}
+      camera={{ position: cam, fov }}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+    >
+      <CameraRig cam={cam} lookAt={lookAt} />
+      <ambientLight intensity={night ? 0.25 : 0.9} />
+      <directionalLight position={[3, 5, 6]} intensity={night ? 0.5 : 1.6} />
+      <directionalLight position={[-4, 2, 3]} intensity={night ? 0.2 : 0.6} />
+      <pointLight position={[-2.5, -1, 2]} intensity={night ? 6 : 3} color={C.glow} distance={10} />
+      {children}
+    </ThreeCanvas>
+  );
+};
+
+/** Sets the camera every frame (no easing toward a target, which jitters in renders). */
+const CameraRig: React.FC<{ cam: [number, number, number]; lookAt: [number, number, number] }> = ({ cam, lookAt }) => {
+  const camera = useThree((st) => st.camera);
+  camera.position.set(cam[0], cam[1], cam[2]);
+  camera.lookAt(lookAt[0], lookAt[1], lookAt[2]);
+  return null;
+};
+
+const roundedRect = (w: number, h: number, r: number) => {
+  const s = new THREE.Shape();
+  const x = -w / 2;
+  const y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y);
+  s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r);
+  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h);
+  s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r);
+  s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+};
+
+export const useRoundedBox = (w: number, h: number, r: number, depth: number, bevel = 0.02) =>
+  useMemo(() => {
+    const g = new THREE.ExtrudeGeometry(roundedRect(w - bevel * 2, h - bevel * 2, Math.max(0.001, r - bevel)), {
+      depth,
+      bevelEnabled: true,
+      bevelThickness: bevel,
+      bevelSize: bevel,
+      bevelSegments: 6,
+      curveSegments: 24,
+    });
+    g.translate(0, 0, -depth / 2);
+    return g;
+  }, [w, h, r, depth, bevel]);
+
+export const useRoundedPlane = (w: number, h: number, r: number) =>
+  useMemo(() => new THREE.ShapeGeometry(roundedRect(w, h, r), 24), [w, h, r]);
+
+/**
+ * White smartphone. `wave` 0..1 animates voice bars on the screen,
+ * `on` 0..1 lights the screen, `buzz` makes it vibrate.
+ */
+export const Phone: React.FC<{
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  on?: number;
+  wave?: number;
+  buzz?: boolean;
+  screen?: string;
+  incoming?: boolean;
+  notif?: number;
+}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, on = 1, wave = 0, buzz = false, screen, incoming = false, notif = 0 }) => {
+  const frame = useCurrentFrame();
+  const body = useRoundedBox(0.78, 1.6, 0.14, 0.07, 0.025);
+  const glass = useRoundedPlane(0.7, 1.52, 0.11);
+  const card = useRoundedPlane(0.62, 0.3, 0.05);
+  const jitter = buzz && frame % 18 < 9 ? Math.sin(frame * 2.7) * 0.018 : 0;
+  const bars = 21;
+  const screenColor = new THREE.Color(C.night).lerp(new THREE.Color(screen ?? "#0b3a40"), on);
+  return (
+    <group position={[position[0] + jitter, position[1], position[2]]} rotation={[rotation[0], rotation[1], rotation[2] + jitter * 2]} scale={scale}>
+      <mesh geometry={body}>
+        <meshPhysicalMaterial color="#f4f6f6" roughness={0.28} metalness={0.05} clearcoat={1} clearcoatRoughness={0.15} />
+      </mesh>
+      <mesh geometry={glass} position={[0, 0, 0.061]}>
+        <meshStandardMaterial color={screenColor} emissive={screenColor} emissiveIntensity={0.6 * on} roughness={0.6} metalness={0} />
+      </mesh>
+      {/* camera notch */}
+      <mesh position={[0, 0.69, 0.063]}>
+        <circleGeometry args={[0.018, 24]} />
+        <meshBasicMaterial color="#020b0d" />
+      </mesh>
+      {notif > 0 && (
+        <group position={[0, 0.5 + (1 - notif) * 0.2, 0.065]} scale={[1, notif, 1]}>
+          <mesh geometry={card}>
+            <meshBasicMaterial color="#f7f9f8" transparent opacity={notif} />
+          </mesh>
+          <mesh position={[-0.22, 0.06, 0.001]}>
+            <planeGeometry args={[0.08, 0.08]} />
+            <meshBasicMaterial color={C.ink} />
+          </mesh>
+          {[0.07, 0.0, -0.06].map((y, i) => (
+            <mesh key={i} position={[0.05 - (i ? 0.08 : 0), y, 0.001]}>
+              <planeGeometry args={[i ? 0.36 : 0.3, 0.025]} />
+              <meshBasicMaterial color={i ? "#9fb3b5" : C.deep} />
+            </mesh>
+          ))}
+        </group>
+      )}
+      {incoming && (
+        <group position={[0, 0, 0.064]}>
+          <mesh position={[0, 0.36, 0]}>
+            <circleGeometry args={[0.12, 48]} />
+            <meshBasicMaterial color={C.glowSoft} />
+          </mesh>
+          <mesh position={[0, 0.4, 0.001]}>
+            <circleGeometry args={[0.045, 32]} />
+            <meshBasicMaterial color="#0b3a40" />
+          </mesh>
+          <mesh position={[0, 0.315, 0.001]}>
+            <circleGeometry args={[0.07, 32, 0, Math.PI]} />
+            <meshBasicMaterial color="#0b3a40" />
+          </mesh>
+          <mesh position={[-0.2, -0.52, 0]}>
+            <circleGeometry args={[0.085, 48]} />
+            <meshBasicMaterial color={C.red} />
+          </mesh>
+          <mesh position={[0.2, -0.52, 0]} scale={1 + 0.12 * Math.abs(Math.sin(frame * 0.3))}>
+            <circleGeometry args={[0.085, 48]} />
+            <meshBasicMaterial color={C.green} />
+          </mesh>
+        </group>
+      )}
+      {wave > 0 && Array.from({ length: bars }).map((_, i) => {
+        const x = (i - (bars - 1) / 2) * 0.026;
+        const env = Math.cos(((i - (bars - 1) / 2) / bars) * Math.PI) ** 1.5;
+        const n = Math.abs(Math.sin(frame * 0.33 + i * 1.7) * Math.sin(frame * 0.19 + i * 0.6));
+        const h = 0.02 + wave * env * (0.05 + n * 0.32);
+        return (
+          <mesh key={i} position={[x, 0, 0.064]}>
+            <planeGeometry args={[0.014, h]} />
+            <meshBasicMaterial color={C.glow} transparent opacity={0.25 + 0.75 * on} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};

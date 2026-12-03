@@ -1,0 +1,102 @@
+[
+  {
+    "file": "audio/01.mp3",
+    "seconds": 1.961,
+    "frames": 59
+  },
+  {
+    "file": "audio/02.mp3",
+    "seconds": 2.364,
+    "frames": 71
+  },
+  {
+    "file": "audio/03.mp3",
+    "seconds": 4.613,
+    "frames": 138
+  },
+  {
+    "file": "audio/04.mp3",
+    "seconds": 2.161,
+    "frames": 65
+  },
+  {
+    "file": "audio/05.mp3",
+    "seconds": 2.564,
+    "frames": 77
+  },
+  {
+    "file": "audio/06.mp3",
+    "seconds": 1.539,
+    "frames": 46
+  },
+  {
+    "file": "audio/07.mp3",
+    "seconds": 2.167,
+    "frames": 65
+  },
+  {
+    "file": "audio/08.mp3",
+    "seconds": 2.084,
+    "frames": 63
+  },
+  {
+    "file": "audio/09.mp3",
+    "seconds": 2.145,
+    "frames": 64
+  },
+  {
+    "file": "audio/10.mp3",
+    "seconds": 1.892,
+    "frames": 57
+  },
+  {
+    "file": "audio/11.mp3",
+    "seconds": 2.086,
+    "frames": 63
+  },
+  {
+    "file": "audio/12.mp3",
+    "seconds": 2.235,
+    "frames": 67
+  },
+  {
+    "file": "audio/13.mp3",
+    "seconds": 1.069,
+    "frames": 32
+  },
+  {
+    "file": "audio/14.mp3",
+    "seconds": 1.785,
+    "frames": 54
+  },
+  {
+    "file": "audio/15.mp3",
+    "seconds": 2.496,
+    "frames": 75
+  },
+  {
+    "file": "audio/16.mp3",
+    "seconds": 2.044,
+    "frames": 61
+  },
+  {
+    "file": "audio/17.mp3",
+    "seconds": 2.076,
+    "frames": 62
+  },
+  {
+    "file": "audio/18.mp3",
+    "seconds": 1.447,
+    "frames": 43
+  },
+  {
+    "file": "audio/19.mp3",
+    "seconds": 3.243,
+    "frames": 97
+  },
+  {
+    "file": "audio/20.mp3",
+    "seconds": 0.775,
+    "frames": 23
+  }
+]
