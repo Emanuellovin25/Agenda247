@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agenda24/7: recepcionista con IA para consultorios dentales</title>
-<meta name="description" content="Ana contesta las llamadas de tu consultorio dental las 24 horas, resuelve precios y dudas con tu información y agenda la cita en tu Google Calendar.">
+<meta name="description" content="Ximena contesta las llamadas de tu consultorio dental las 24 horas, resuelve precios y dudas con tu información y agenda la cita en tu Google Calendar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agenda24/7: recepcionista con IA para consultorios dentales">
-<meta property="og:description" content="Ana contesta el teléfono de tu consultorio de día, de noche y en domingo, y deja la cita en tu Google Calendar.">
+<meta property="og:description" content="Ximena contesta el teléfono de tu consultorio de día, de noche y en domingo, y deja la cita en tu Google Calendar.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -90,6 +90,8 @@
   @media (max-width: 639px) { #domingo .mo-la__type { font-size: 19.5vw; } #domingo .mo-la__sub { margin-top: var(--s-7); font-size: 19px; } }
   #funciones .card { --c-text: var(--ink); }
   @media (max-width: 359px) { .nav__logo .mark { display: none; } }
+  .nav__cta-sm { display: none; }
+  @media (max-width: 419px) { .nav__cta-lg { display: none; } .nav__cta-sm { display: inline; } }
   /* ---------- pain section: the missed calls as a phone log ---------- */
   .missed { margin-top: var(--s-5); }
   .missed > li { grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: var(--s-3); }
@@ -212,7 +214,7 @@
     </nav>
     <div class="nav__actions">
       <!-- PLACEHOLDER demoUrl (site-config.js) -->
-      <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo">Escucha a Ana</a>
+      <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo" aria-label="Escucha a Ximena"><span class="nav__cta-lg">Escucha a Ximena</span><span class="nav__cta-sm" aria-hidden="true">Escúchala</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -227,15 +229,15 @@
       <div class="hero__c">
         <a class="pill" href="#domingo"><span>Contesta 24 horas, 7 días</span><span class="muted">En español de México</span></a>
         <h1 id="hero-h">Recepcionista con IA para dentistas</h1>
-        <p class="hero__lead">Ana contesta el teléfono de tu consultorio mientras tú atiendes: resuelve precios y dudas con tu información y agenda la cita directo en tu Google Calendar.</p>
+        <p class="hero__lead">Ximena contesta el teléfono de tu consultorio mientras tú atiendes: resuelve precios y dudas con tu información y agenda la cita directo en tu Google Calendar.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo">Escucha a Ana<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo">Escucha a Ximena<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#llamada">Ver una llamada</a>
         </div>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" data-fx-palette='{"bg":"#9fb5b3","accent":"#c9a77c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.5,"calmY":0.3}' role="img" aria-label="Ana contesta un domingo a las 22:47: da el precio de una limpieza, confirma meses sin intereses y agenda la cita en Google Calendar">
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" data-fx-palette='{"bg":"#9fb5b3","accent":"#c9a77c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.5,"calmY":0.3}' role="img" aria-label="Ximena contesta un domingo a las 22:47: da el precio de una limpieza, confirma meses sin intereses y agenda la cita en Google Calendar">
         <div class="ly-piece call-win" aria-hidden="true">
-          <div class="call-win__bar"><span class="call-win__dots"><i></i><i></i><i></i></span><span><b>Ana</b> · Línea de tu consultorio</span><span class="call-win__where">Domingo 22:47</span><span class="call-win__live">En llamada</span></div>
+          <div class="call-win__bar"><span class="call-win__dots"><i></i><i></i><i></i></span><span><b>Ximena</b> · Línea de tu consultorio</span><span class="call-win__where">Domingo 22:47</span><span class="call-win__live">En llamada</span></div>
           <div class="call-win__body">
             <div class="calls">
               <div class="calls__h">Llamadas de hoy</div>
@@ -246,7 +248,7 @@
             <div class="talk" data-ly-steps="900">
               <div class="talk__msg talk__msg--pt">Buenas noches, ¿cuánto cuesta una limpieza? ¿Tienen meses sin intereses?</div>
               <div class="talk__tool" data-step>Revisando precios y agenda del consultorio</div>
-              <div class="talk__msg talk__msg--ana" data-step>La limpieza cuesta $700 y puede pagarla a 3 meses sin intereses. ¿Le acomoda el martes a las 10:00?<small>Ana</small></div>
+              <div class="talk__msg talk__msg--ana" data-step>La limpieza cuesta $700 y puede pagarla a 3 meses sin intereses. ¿Le acomoda el martes a las 10:00?<small>Ximena</small></div>
               <div class="talk__acts" data-step><span><img src="assets/icons/google-calendar.svg" data-icon="google-calendar" alt="" width="16" height="16">Cita creada en Google Calendar</span><span>Resumen de la llamada listo</span></div>
             </div>
           </div>
@@ -282,7 +284,7 @@
       <div class="grid">
         <h2 class="span-5" id="llamada-h">Cada llamada, con su resumen y su cita</h2>
         <div class="span-6 start-7 stack-4">
-          <p>Ana pregunta el motivo, el nombre y el celular a 10 dígitos, revisa tu agenda y crea la cita. Después tú lees cada llamada en dos minutos.</p>
+          <p>Ximena pregunta el motivo, el nombre y el celular a 10 dígitos, revisa tu agenda y crea la cita. Después tú lees cada llamada en dos minutos.</p>
           <a class="link" href="#funciones">Ver cómo atiende una urgencia</a>
         </div>
       </div>
@@ -326,7 +328,7 @@
           <div class="ui ui-panel ui-chat" data-ui="chat" data-ui-loop>
             <div class="ui-head">
               <span class="ui-agent" aria-hidden="true"></span>
-              <div class="ui-title">Ana</div>
+              <div class="ui-title">Ximena</div>
               <span class="ui-chat__online">Llamada de 3:12</span>
               <span class="ui-spacer"></span>
             </div>
@@ -375,7 +377,7 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="funciones-h">Lo que Ana resuelve por teléfono. <span class="muted">Con la información de tu consultorio.</span></h2>
+          <h2 id="funciones-h">Lo que Ximena resuelve por teléfono. <span class="muted">Con la información de tu consultorio.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6 m-nolift">
@@ -384,7 +386,7 @@
             <div class="panel" data-fx="gradient-mesh" data-fx-seed="11" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","muted":"#6f675c","accent":"#a8794a"}' data-fx-params='{"speed":0,"calm":0.2,"calmX":0.5,"calmY":0.95,"tint":0.6,"relief":0.35}' style="--calm-k:0%">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-chat" data-ui="chat">
-                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ana</div><span class="ui-chat__online">En llamada</span><span class="ui-spacer"></span></div>
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ximena</div><span class="ui-chat__online">En llamada</span><span class="ui-spacer"></span></div>
                   <div class="ui-chat__body">
                     <div class="ui-chat__day">Martes, 13:52</div>
                     <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">¿Cuánto sale el blanqueamiento?</span></div>
@@ -445,7 +447,7 @@
               <div class="ui ui-panel ui-voice" data-ui="voice">
                 <div class="ui-voice__top"><span class="ui-chip ui-chip--ink">En llamada</span><span class="ui-spacer"></span><span class="ui-voice__time" data-voice-time>01:48</span></div>
                 <div class="ui-voice__orb" data-voice-orb></div>
-                <div class="ui-voice__who"><span class="ui-voice__name">Ana</span><span class="ui-voice__with">con una paciente</span></div>
+                <div class="ui-voice__who"><span class="ui-voice__name">Ximena</span><span class="ui-voice__with">con una paciente</span></div>
                 <div class="ui-voice__cap" data-voice-cap>Claro que sí. ¿Me regala su nombre completo, por favor?</div>
                 <div class="ui-voice__bar">
                   <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
@@ -468,12 +470,12 @@
           <h2 id="instalacion-h">Lista en tres pasos. <span class="muted">Con el mismo número de siempre.</span></h2>
           <ol class="steps-list">
             <li><span><b>Nos pasas tu información.</b> Tratamientos, precios, promociones, formas de pago, seguros, ubicación y horarios.</span></li>
-            <li><span><b>Conectamos tu Google Calendar.</b> Ana ve tus espacios libres y crea ahí cada cita.</span></li>
-            <li><span><b>Activas el desvío de llamadas.</b> Tus pacientes marcan al número que ya conocen y contesta Ana.</span></li>
+            <li><span><b>Conectamos tu Google Calendar.</b> Ximena ve tus espacios libres y crea ahí cada cita.</span></li>
+            <li><span><b>Activas el desvío de llamadas.</b> Tus pacientes marcan al número que ya conocen y contesta Ximena.</span></li>
           </ol>
         </div>
         <div class="frame frame--split span-6 start-7" data-visual>
-          <div class="dg" data-diagram data-ui-cycles="1"><script type="application/json">{"layout":"lanes","alt":"La llamada a tu número de siempre llega a Ana por desvío, y Ana deja la cita en Google Calendar, el resumen de la llamada y, si es urgencia, el primer espacio libre.","input":{"label":"Llamada","icon":"ui:phone-forwarded","sub":"Desvío"},"core":{"label":"Ana","icon":"ui:headset"},"lanes":[{"label":"Cita creada","icon":"google-calendar","done":true,"sub":"Google Calendar"},{"label":"Resumen","icon":"ui:clipboard-list","done":true,"sub":"Datos del paciente"},{"label":"Urgencia","icon":"ui:siren","done":true,"sub":"Primer espacio libre"}]}</script></div>
+          <div class="dg" data-diagram data-ui-cycles="1"><script type="application/json">{"layout":"lanes","alt":"La llamada a tu número de siempre llega a Ximena por desvío, y Ximena deja la cita en Google Calendar, el resumen de la llamada y, si es urgencia, el primer espacio libre.","input":{"label":"Llamada","icon":"ui:phone-forwarded","sub":"Desvío"},"core":{"label":"Ximena","icon":"ui:headset"},"lanes":[{"label":"Cita creada","icon":"google-calendar","done":true,"sub":"Google Calendar"},{"label":"Resumen","icon":"ui:clipboard-list","done":true,"sub":"Datos del paciente"},{"label":"Urgencia","icon":"ui:siren","done":true,"sub":"Primer espacio libre"}]}</script></div>
         </div>
       </div>
     </div>
@@ -488,15 +490,15 @@
           <p>Lo que preguntan los dentistas antes de pasarle el teléfono del consultorio.</p>
           <!-- PLACEHOLDER whatsapp (site-config.js) -->
           <p><a class="link" href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Agenda24%2F7%20para%20mi%20consultorio." data-link="whatsapp">Escríbenos por WhatsApp</a></p>
-          <div class="frame frame--lit faq__frame" role="img" aria-label="Un paciente pregunta si habla con una persona y Ana responde que es la asistente virtual del consultorio">
+          <div class="frame frame--lit faq__frame" role="img" aria-label="Un paciente pregunta si habla con una persona y Ximena responde que es la asistente virtual del consultorio">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:32px;--ay-sm:16px" aria-hidden="true">
               <div class="ui ui-panel ui-chat" data-ui="chat">
-                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ana</div><span class="ui-chat__online">En llamada</span><span class="ui-spacer"></span></div>
+                <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Ximena</div><span class="ui-chat__online">En llamada</span><span class="ui-spacer"></span></div>
                 <div class="ui-chat__body">
                   <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Oiga, ¿estoy hablando con una persona?</span></div>
                   <div class="ui-msg ui-msg--bot" data-chat-a>
                     <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col"><span class="ui-chat__answer">Soy Ana, la asistente virtual del consultorio. Con gusto le agendo su cita.</span></span>
+                    <span class="ui-msg__col"><span class="ui-chat__answer">Soy Ximena, la asistente virtual del consultorio. Con gusto le agendo su cita.</span></span>
                   </div>
                   <div class="ui-msg ui-msg--me faq__more"><span class="ui-msg__text">Ah, perfecto. ¿Tiene algo el jueves en la tarde?</span></div>
                   <div class="ui-msg ui-msg--bot faq__more">
@@ -511,9 +513,9 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>¿Mis pacientes notan que la recepcionista es IA?</h3><p>Habla con voz natural, en español de México. Si alguien le pregunta directo, dice que es la asistente virtual del consultorio; nunca lo niega.</p></div>
-          <div class="faq__item"><h3>¿Cambio el número del consultorio?</h3><p>No. Activas el desvío de llamadas en tu línea y Ana contesta en el número que tus pacientes ya tienen.</p></div>
-          <div class="faq__item"><h3>¿Qué hace Ana con una urgencia?</h3><p>Con dolor fuerte, inflamación o un diente roto, busca el primer espacio libre de tu agenda. No da diagnósticos ni medicamentos.</p></div>
-          <div class="faq__item"><h3>¿Funciona sin Google Calendar?</h3><p>Por ahora Ana agenda solo en Google Calendar. Si hoy usas libreta, te ayudamos a abrir un calendario para el consultorio.</p></div>
+          <div class="faq__item"><h3>¿Cambio el número del consultorio?</h3><p>No. Activas el desvío de llamadas en tu línea y Ximena contesta en el número que tus pacientes ya tienen.</p></div>
+          <div class="faq__item"><h3>¿Qué hace Ximena con una urgencia?</h3><p>Con dolor fuerte, inflamación o un diente roto, busca el primer espacio libre de tu agenda. No da diagnósticos ni medicamentos.</p></div>
+          <div class="faq__item"><h3>¿Funciona sin Google Calendar?</h3><p>Por ahora Ximena agenda solo en Google Calendar. Si hoy usas libreta, te ayudamos a abrir un calendario para el consultorio.</p></div>
           <!-- PLACEHOLDER price (site-config.js) -->
           <div class="faq__item"><h3>¿Cuánto cuesta Agenda24/7?</h3><p data-fill="price">Una mensualidad fija por consultorio. Escríbenos por WhatsApp y te pasamos el precio.</p></div>
         </div>
@@ -526,10 +528,10 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Habla con Ana como lo haría un paciente</h2>
+        <h2 id="close-h">Habla con Ximena como lo haría un paciente</h2>
         <p>Desde tu navegador: pregúntale un precio, cuéntale de una muela que duele o pídele una cita.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://demo.agenda247.example/" data-link="demo">Escucha a Ana<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://demo.agenda247.example/" data-link="demo">Escucha a Ximena<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">

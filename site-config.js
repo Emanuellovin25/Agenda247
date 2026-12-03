@@ -6,10 +6,10 @@
   Mientras un valor esté vacío, la página usa el texto o enlace de respaldo
   que trae el HTML (un dominio .example o un texto sin precio).
 
-  demoUrl   Página de la demo en el navegador donde se habla con Ana.
+  demoUrl   Página de la demo en el navegador donde se habla con Ximena.
             Ej.: "https://tu-dominio.com/demo/clinica-ejemplo"
             Lo usan: botón del menú, botón del héroe, botón grande del cierre
-            y la barra fija del celular ("Escucha a Ana").
+            y la barra fija del celular ("Escucha a Ximena").
 
   whatsapp  Número de WhatsApp con lada de país, solo dígitos.
             Ej. México: "5215512345678"
