@@ -3,9 +3,9 @@
  "url": null,
  "root": null,
  "kind": "software",
- "category": "recepcionista telefónica con IA para consultorios dentales",
+ "category": "recepcionista con IA para consultorios dentales",
  "primary": "Escucha a Ana",
  "rounds": 3,
- "start": "2026-12-03T18:52:24.933Z",
+ "start": "2026-12-03T21:01:41.568Z",
  "by": "gate.mjs --start"
 }

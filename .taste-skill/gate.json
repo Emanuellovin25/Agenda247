@@ -1,12 +1,12 @@
 {
- "start": "2026-12-03T18:52:24.933Z",
+ "start": "2026-12-03T21:01:41.568Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-03T20:16:31.114Z",
+   "at": "2026-12-03T21:03:53.459Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -21,14 +21,14 @@
   "url": null,
   "root": null,
   "kind": "software",
-  "category": "recepcionista telefónica con IA para consultorios dentales",
+  "category": "recepcionista con IA para consultorios dentales",
   "primary": "Escucha a Ana",
   "rounds": 3,
-  "start": "2026-12-03T18:52:24.933Z",
+  "start": "2026-12-03T21:01:41.568Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "756b9dfa6e6d7472",
+ "fp": "1fac525baa2ed690",
  "page": "index.html",
  "found": {
   "fails": [],
@@ -46,7 +46,7 @@
    {
     "check": "placeholder",
     "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Escucha a Ana\"",
-    "msg": "3 links go to a stand-in address (https://demo.listo247.example/)",
+    "msg": "3 links go to a stand-in address (https://demo.agenda247.example/)",
     "fix": "put in the real address, domain and number before the page ships",
     "widths": [
      1440
@@ -55,9 +55,19 @@
    },
    {
     "check": "nav",
-    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"L Listo24/7\"",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"A Agenda24/7\"",
     "msg": "the nav is lopsided: its first item starts 7px inside the content's edge (80px), while its last ends on the other edge",
     "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#instalacion \"Lista en tres pasos. Con el mismo número\"",
+    "msg": "starts \"border-bottom-color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--card:nth-of-type(5) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440
     ],
@@ -76,7 +86,7 @@
    {
     "check": "text-contrast",
     "where": "div.ui-msg.ui-msg--bot > span.ui-msg__col > span.ui-chat__srcs > span.ui-chat__src:nth-of-type(2) \"Urgencias del consultorio\"",
-    "msg": "30 lines of text in drawn mocks read under 4.5:1 (8 colour pairs), the worst \"Urgencias del consultori\" in #dce7e7 on #f7f9f8 at 1.2:1",
+    "msg": "30 lines of text in drawn mocks read under 4.5:1 (8 colour pairs), the worst \"Urgencias del consultori\" in #e3ebeb on #f7f9f8 at 1.14:1",
     "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
     "widths": [
      1440
@@ -117,8 +127,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"L Listo24/7\"",
-    "msg": "\"L Listo24/7\" opens a section headed \"Recepcionista con IA para dentistas\"",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"A Agenda24/7\"",
+    "msg": "\"A Agenda24/7\" opens a section headed \"Recepcionista con IA para dentistas\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -168,8 +178,8 @@
    },
    {
     "check": "copy-length",
-    "where": "section#faq \"Preguntas sobre Listo24/7\"",
-    "msg": "1 section over 90 words a screen outside the UI mocks (\"Preguntas sobre Listo24/\" 145); 59 words a screen across the page (475 words in 8 screens): a tech page says it in about 80 or fewer",
+    "where": "section#faq \"Preguntas sobre Agenda24/7\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Preguntas sobre Agenda24\" 145); 59 words a screen across the page (475 words in 8 screens): a tech page says it in about 80 or fewer",
     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
     "widths": [
      1440
@@ -265,26 +275,16 @@
      390
     ],
     "from": "consistency"
-   },
-   {
-    "check": "collide",
-    "where": "div.grid.fill > div.faq.span-6 > div.faq__item:nth-of-type(5) > p \"Una mensualidad fija por consultorio. Es\"",
-    "msg": "the words \"Una mensualidad fija por consult\" run out of their section into the next one (footer#contact): the section is shorter than what it holds",
-    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-    "widths": [
-     320
-    ],
-    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 129,
-   "layout": 6
+   "consistency": 127,
+   "layout": 4
   }
  },
  "open": [],
  "waived": [],
  "warnCount": 24,
- "at": "2026-12-03T20:16:31.115Z"
+ "at": "2026-12-03T21:03:53.460Z"
 }

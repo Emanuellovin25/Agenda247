@@ -1,5 +1,5 @@
 /*
-  Listo24/7 · DATOS POR LLENAR (placeholders)
+  Agenda24/7 · DATOS POR LLENAR (placeholders)
   ------------------------------------------------------------------
   Todo lo que falta decidir vive aquí. Cambia el valor entre comillas y
   recarga la página: los botones y el precio se actualizan solos.
@@ -24,16 +24,16 @@
             Vacío = se muestra "Una mensualidad fija por consultorio. Escríbenos
             por WhatsApp y te pasamos el precio."
 */
-window.LISTO_CONFIG = {
+window.AGENDA_CONFIG = {
   demoUrl: "",
   whatsapp: "",
-  whatsappText: "Hola, quiero información de Listo24/7 para mi consultorio.",
+  whatsappText: "Hola, quiero información de Agenda24/7 para mi consultorio.",
   email: "",
   price: ""
 };
 
 (function () {
-  var c = window.LISTO_CONFIG || {};
+  var c = window.AGENDA_CONFIG || {};
   function apply() {
     if (c.demoUrl) document.querySelectorAll('[data-link="demo"]').forEach(function (a) { a.href = c.demoUrl; });
     var text = encodeURIComponent(c.whatsappText || '');

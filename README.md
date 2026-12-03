@@ -1,6 +1,6 @@
-# Listo24/7 · site de prezentare
+# Agenda24/7 · site de prezentare
 
-Pagină statică (HTML/CSS/JS, fără build) pentru Listo24/7, recepționera AI „Ana” pentru cabinete dentare din Mexic. Tot textul e în spaniolă mexicană.
+Pagină statică (HTML/CSS/JS, fără build) pentru Agenda24/7, recepționera AI „Ana” pentru cabinete dentare din Mexic. Tot textul e în spaniolă mexicană.
 
 ## Rulare locală
 
@@ -18,9 +18,9 @@ Toate sunt în `site-config.js`, într-un singur loc:
 
 | Câmp | Ce e | Până se completează |
 | --- | --- | --- |
-| `demoUrl` | linkul demo-ului live „Escucha a Ana” (meniu, hero, butonul mare de la final) | `https://demo.listo247.example/` |
+| `demoUrl` | linkul demo-ului live „Escucha a Ana” (meniu, hero, butonul mare de la final) | `https://demo.agenda247.example/` |
 | `whatsapp` | numărul de WhatsApp, doar cifre, cu prefix de țară (ex. `5215512345678`) | `https://wa.me/` fără număr |
-| `email` | adresa de contact din subsol | `hola@listo247.example` |
+| `email` | adresa de contact din subsol | `hola@agenda247.example` |
 | `price` | textul de preț din întrebarea „¿Cuánto cuesta?” | „Una mensualidad fija por consultorio. Escríbenos por WhatsApp…” |
 
 Tot de completat:
