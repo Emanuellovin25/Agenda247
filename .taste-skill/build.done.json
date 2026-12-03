@@ -4,8 +4,8 @@
  "root": null,
  "kind": "software",
  "category": "recepcionista con IA para consultorios dentales",
- "primary": "Escucha a Ana",
+ "primary": "Escucha a Ximena",
  "rounds": 3,
- "start": "2026-12-03T21:01:41.568Z",
+ "start": "2026-12-03T22:48:34.213Z",
  "by": "gate.mjs --start"
 }

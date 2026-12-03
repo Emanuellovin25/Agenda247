@@ -13,5 +13,15 @@
   "check": "cut-text",
   "target": "dg-cap__l",
   "reason": "the kit diagram's caption is drawn under its 40px tile by design (absolute, nowrap); the word is whole and readable"
+ },
+ {
+  "check": "scroll-reveal",
+  "target": "a.link \"Escríbenos por WhatsApp\"",
+  "reason": "nothing is revealed: the kit's phone action bar (system.js) observes every link that repeats one of its actions, and the link's colour transition is its hover state; it is visible at rest"
+ },
+ {
+  "check": "scroll-reveal",
+  "target": "div.closing__cta.close--type > a.btn.btn--primary",
+  "reason": "nothing is revealed: the kit's phone action bar (system.js) observes the close's button because it repeats the bar's main action; the colour transition is the button's hover state"
  }
 ]

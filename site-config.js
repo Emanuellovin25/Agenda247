@@ -13,7 +13,8 @@
 
   whatsapp  Número de WhatsApp con lada de país, solo dígitos.
             Ej. México: "5215512345678"
-            Lo usan: "Escríbenos por WhatsApp" (preguntas y pie de página).
+            Lo usan: "Escríbenos por WhatsApp" (preguntas y pie de página)
+            y el botón WhatsApp de la barra fija del celular.
 
   whatsappText  Mensaje con el que se abre el chat.
 
@@ -43,6 +44,19 @@ window.AGENDA_CONFIG = {
     }
     if (c.email) document.querySelectorAll('[data-link="email"]').forEach(function (a) { a.href = 'mailto:' + c.email; });
     if (c.price) document.querySelectorAll('[data-fill="price"]').forEach(function (el) { el.textContent = c.price; });
+    faqSchema();
+  }
+  // FAQPage (datos estructurados para Google), leído de las preguntas de la página, ya con el precio puesto
+  function faqSchema() {
+    var items = [].slice.call(document.querySelectorAll('.faq__item')).map(function (el) {
+      var q = el.querySelector('h3'), a = el.querySelector('p');
+      return q && a ? { '@type': 'Question', name: q.textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: a.textContent.trim() } } : null;
+    }).filter(Boolean);
+    if (!items.length) return;
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items });
+    document.head.appendChild(s);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();
