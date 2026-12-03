@@ -1,0 +1,48 @@
+/*
+  Listo24/7 · DATOS POR LLENAR (placeholders)
+  ------------------------------------------------------------------
+  Todo lo que falta decidir vive aquí. Cambia el valor entre comillas y
+  recarga la página: los botones y el precio se actualizan solos.
+  Mientras un valor esté vacío, la página usa el texto o enlace de respaldo
+  que trae el HTML (un dominio .example o un texto sin precio).
+
+  demoUrl   Página de la demo en el navegador donde se habla con Ana.
+            Ej.: "https://tu-dominio.com/demo/clinica-ejemplo"
+            Lo usan: botón del menú, botón del héroe, botón grande del cierre
+            y la barra fija del celular ("Escucha a Ana").
+
+  whatsapp  Número de WhatsApp con lada de país, solo dígitos.
+            Ej. México: "5215512345678"
+            Lo usan: "Escríbenos por WhatsApp" (preguntas y pie de página).
+
+  whatsappText  Mensaje con el que se abre el chat.
+
+  email     Correo de contacto. Lo usa "Escríbenos un correo" del pie.
+
+  price     Precio que verá el dentista en la pregunta "¿Cuánto cuesta?".
+            Ej.: "$1,990 MXN al mes por consultorio, con IVA incluido."
+            Vacío = se muestra "Una mensualidad fija por consultorio. Escríbenos
+            por WhatsApp y te pasamos el precio."
+*/
+window.LISTO_CONFIG = {
+  demoUrl: "",
+  whatsapp: "",
+  whatsappText: "Hola, quiero información de Listo24/7 para mi consultorio.",
+  email: "",
+  price: ""
+};
+
+(function () {
+  var c = window.LISTO_CONFIG || {};
+  function apply() {
+    if (c.demoUrl) document.querySelectorAll('[data-link="demo"]').forEach(function (a) { a.href = c.demoUrl; });
+    var text = encodeURIComponent(c.whatsappText || '');
+    if (c.whatsapp) {
+      var wa = 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, '') + (text ? '?text=' + text : '');
+      document.querySelectorAll('[data-link="whatsapp"]').forEach(function (a) { a.href = wa; });
+    }
+    if (c.email) document.querySelectorAll('[data-link="email"]').forEach(function (a) { a.href = 'mailto:' + c.email; });
+    if (c.price) document.querySelectorAll('[data-fill="price"]').forEach(function (el) { el.textContent = c.price; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+})();

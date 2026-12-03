@@ -1,0 +1,17 @@
+[
+ {
+  "check": "scroll-reveal",
+  "target": "h2#domingo-h",
+  "reason": "the dealt letters-assemble moment: its letters are scrubbed to the scroll inside its own section, the kit's moment as built; each letter counts as a part"
+ },
+ {
+  "check": "flush",
+  "target": "div.mo-io__cover",
+  "reason": "the dealt iris-opens moment's own inset cover, caught mid-scroll; its gutter is the kit's, and the section's words keep --padt"
+ },
+ {
+  "check": "cut-text",
+  "target": "dg-cap__l",
+  "reason": "the kit diagram's caption is drawn under its 40px tile by design (absolute, nowrap); the word is whole and readable"
+ }
+]

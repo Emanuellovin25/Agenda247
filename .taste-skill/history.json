@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "teal-on-paper"
+ ],
+ "types": [
+  "geist"
+ ],
+ "dealt": [
+  "geist",
+  "manrope",
+  "instrument"
+ ],
+ "moments": [
+  {
+   "id": "letters-assemble",
+   "at": "2026-12-03T18:52:32.646Z",
+   "seed": "a56a3fdf"
+  },
+  {
+   "id": "iris-opens",
+   "at": "2026-12-03T18:52:32.646Z",
+   "seed": "a56a3fdf"
+  }
+ ]
+}

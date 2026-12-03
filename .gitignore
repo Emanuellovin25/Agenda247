@@ -1,0 +1,6 @@
+# Checker working files (taste-skill): Chrome profile, crops, gate runs, screenshots
+.taste-skill/chrome-check/
+.taste-skill/chrome-*/
+.taste-skill/consistency/
+.taste-skill/gate/
+shots/
