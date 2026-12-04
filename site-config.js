@@ -27,7 +27,7 @@
 */
 window.AGENDA_CONFIG = {
   demoUrl: "/demo",
-  whatsapp: "",
+  whatsapp: "34663291101",
   whatsappText: "Hola, quiero información de Agenda24/7 para mi consultorio.",
   email: "",
   price: ""
