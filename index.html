@@ -171,6 +171,23 @@
     aspect-ratio: 9 / 16; border-radius: var(--r-md); background: #041618; object-fit: contain; }
   @media (max-width: 1023px) { .frame.film { min-height: 360px; } }
   @media (max-width: 639px) { .film__rows { display: none; } #video .t-lead { font-size: 17px; } }
+  /* the pair under the video and under the Sunday statement: talk to Ximena, then WhatsApp for a demo */
+  .cta-pair { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-5); }
+  .cta-pair > .btn { width: 100%; height: 52px; font-size: 17px; }
+  /* the WhatsApp one stays a real (outlined) button here, not the page's link-style secondary */
+  html[data-buttons] .cta-pair > .btn--secondary { background: var(--bg); border-color: var(--line-strong); padding-inline: var(--s-5); text-decoration: none; }
+  html[data-buttons] .cta-pair > .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+  html[data-buttons] .cta-pair > .btn--secondary::after { display: none; }
+  #domingo .cta-pair { margin-top: var(--s-6); }
+  @media (min-width: 640px) { #domingo .cta-pair { flex-direction: row; flex-wrap: wrap; } #domingo .cta-pair > .btn { width: auto; padding-inline: var(--s-6); } }
+  /* phone and tablet: a section is as tall as its content (not a whole screen), so no white gaps */
+  @media (max-width: 1023px) {
+    main > :is(section, .section):not(.hero), footer.closing { height: auto; min-height: 0; padding: 56px 0 40px; }
+    footer.closing { padding-bottom: calc(40px + var(--bar)); }
+    main > :is(section, .section):is(.g2, .g2m) > .wrap, footer.closing:is(.g2, .g2m) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
+    main > :is(section, .section) > .wrap > .fill { flex: 0 0 auto; }
+    #instalacion .frame { min-height: 420px; }
+  }
   /* ---------- faq: the heading on top, eight open answers in two columns on the page's split line ---------- */
   .faq__lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-4); margin-bottom: var(--s-6); }
   .faq__lead > h2 { grid-column: 1 / -1; }
@@ -315,6 +332,10 @@
             <source src="assets/video/agenda247-explainer.mp4" type="video/mp4">
           </video>
         </div>
+        <div class="cta-pair span-6 start-7">
+          <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo">Habla con Ximena<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://wa.me/?text=Hola%2C%20quiero%20una%20demo%20de%20Agenda24%2F7%20para%20mi%20cl%C3%ADnica." data-link="whatsapp" data-wa-text="Hola, quiero una demo de Agenda24/7 para mi clínica."><img src="assets/icons/whatsapp.svg" data-icon="whatsapp" alt="" width="20" height="20">Quiero demo para mi clínica</a>
+        </div>
       </div>
     </div>
   </section>
@@ -431,6 +452,10 @@
     <div class="wrap">
       <h2 class="mo-la__type" id="domingo-h">El domingo también contesta</h2>
       <p class="mo-la__sub">A la hora de la comida, a las 11 de la noche o en un día festivo: la llamada se contesta y la cita queda en tu agenda para el día hábil que tú tengas libre.</p>
+      <div class="cta-pair">
+        <a class="btn btn--primary" href="https://demo.agenda247.example/" data-link="demo">Habla con Ximena<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="https://wa.me/?text=Hola%2C%20quiero%20una%20demo%20de%20Agenda24%2F7%20para%20mi%20cl%C3%ADnica." data-link="whatsapp" data-wa-text="Hola, quiero una demo de Agenda24/7 para mi clínica."><img src="assets/icons/whatsapp.svg" data-icon="whatsapp" alt="" width="20" height="20">Quiero demo para mi clínica</a>
+      </div>
     </div>
   </section>
 

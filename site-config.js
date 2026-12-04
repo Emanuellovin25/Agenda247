@@ -37,10 +37,13 @@ window.AGENDA_CONFIG = {
   var c = window.AGENDA_CONFIG || {};
   function apply() {
     if (c.demoUrl) document.querySelectorAll('[data-link="demo"]').forEach(function (a) { a.href = c.demoUrl; });
-    var text = encodeURIComponent(c.whatsappText || '');
     if (c.whatsapp) {
-      var wa = 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, '') + (text ? '?text=' + text : '');
-      document.querySelectorAll('[data-link="whatsapp"]').forEach(function (a) { a.href = wa; });
+      var num = String(c.whatsapp).replace(/\D/g, '');
+      // data-wa-text = mesaj propriu pentru un buton anume (ex. „Quiero demo para mi clínica”)
+      document.querySelectorAll('[data-link="whatsapp"]').forEach(function (a) {
+        var text = encodeURIComponent(a.getAttribute('data-wa-text') || c.whatsappText || '');
+        a.href = 'https://wa.me/' + num + (text ? '?text=' + text : '');
+      });
     }
     if (c.email) document.querySelectorAll('[data-link="email"]').forEach(function (a) { a.href = 'mailto:' + c.email; });
     if (c.price) document.querySelectorAll('[data-fill="price"]').forEach(function (el) { el.textContent = c.price; });
