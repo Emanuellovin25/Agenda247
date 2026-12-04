@@ -26,7 +26,7 @@
             por WhatsApp y te pasamos el precio."
 */
 window.AGENDA_CONFIG = {
-  demoUrl: "",
+  demoUrl: "/demo",
   whatsapp: "",
   whatsappText: "Hola, quiero información de Agenda24/7 para mi consultorio.",
   email: "",
