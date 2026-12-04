@@ -31,19 +31,17 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-mx-dentista.jpg",
+   "file": "photo-mx-tratamiento.jpg",
    "files": [
-    "photo-mx-dentista-500.jpg",
-    "photo-mx-dentista-960.jpg",
-    "photo-mx-dentista.jpg"
+    "photo-mx-tratamiento-500.jpg",
+    "photo-mx-tratamiento-960.jpg",
+    "photo-mx-tratamiento.jpg"
    ],
-   "id": "mx-dentista",
-   "alt": "Dentista. Dolores Hidalgo, Guanajuato, México.",
-   "by": "Juan Carlos Fonseca Mata",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Dentista_-_Dolores_Hidalgo,_Guanajuato,_M%C3%A9xico.jpg",
-   "source": "Wikimedia Commons"
+   "id": "mx-tratamiento",
+   "alt": "Mexican dentist mid-treatment, Talavera tiles, phone ringing on the counter",
+   "by": "AI-generated (Higgsfield Soul 2.0)",
+   "licence": "Own generation",
+   "source": "AI"
   }
  ]
 }
