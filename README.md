@@ -31,5 +31,5 @@ Tot de completat:
 
 - **Domeniul canonic.** În `index.html` e `<link rel="canonical">` comentat; trebuie pus domeniul final, iar `og:url` adăugat.
 - **`share.jpg`.** Acum e o captură a hero-ului; se poate înlocui cu o imagine de 1200×630.
-- **Fotografia din secțiunea „Llamadas perdidas”.** Generată cu AI (Higgsfield Soul 2.0): o dentistă mexicană în timpul tratamentului, faianță Talavera, telefon care sună pe blat; `assets/img/photo-mx-tratamiento*.jpg`. Se poate înlocui cu o fotografie proprie.
+- **Fotografia din secțiunea „Llamadas perdidas”.** Imagine generată cu AI, dată de client: un dentist mexican cu o pacientă, Catedrala din Ciudad de México pe fereastră; `assets/img/photo-mx-clinica*.jpg`. Se poate înlocui cu o fotografie proprie.
 - **Datele din machetele UI sunt ilustrative, nu reale:** prețurile $700 și $3,500, numerele mascate („55 ···· 3381”) și inițialele pacienților.
