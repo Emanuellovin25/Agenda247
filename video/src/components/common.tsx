@@ -90,21 +90,27 @@ const Grain: React.FC<{ dark: boolean }> = ({ dark }) => {
   );
 };
 
+/** The current shot's length in frames (set by ShotMotion), so moves span the whole shot instead of stopping at 3 s. */
+export const ShotLen = React.createContext(90);
+export const useShotLen = () => React.useContext(ShotLen);
+
 /** Holds a flat layer (cards, UI) in 3D space: tipped back and turning slowly across the shot. */
 export const Tilt: React.FC<{ children: React.ReactNode; x?: [number, number]; y?: [number, number]; len?: number; origin?: string }> = ({
   children,
   x = [9, 4],
   y = [-10, 7],
-  len = 90,
+  len,
   origin = "50% 45%",
 }) => {
   const frame = useCurrentFrame();
+  const shot = useShotLen();
+  len = len ?? shot;
   const k = interpolate(frame, [0, len], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const rx = x[0] + (x[1] - x[0]) * k;
   const ry = y[0] + (y[1] - y[0]) * k;
   return (
     <AbsoluteFill style={{ perspective: 1900, perspectiveOrigin: "50% 40%" }}>
-      <AbsoluteFill style={{ transformStyle: "preserve-3d", transformOrigin: origin, transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
+      <AbsoluteFill style={{ transformOrigin: origin, transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
         {children}
       </AbsoluteFill>
     </AbsoluteFill>
@@ -131,7 +137,7 @@ const KEY_WORDS = /^(Ximena|IA|urgencias|Google|Calendar|cita|celular|domingo|24
 
 /** Burned-in caption: each word lights up when the voice says it (ElevenLabs word timings in audio.json);
     without timings, revealed evenly over the line. */
-export const Caption: React.FC<{ line: Line; start?: number; speech?: number; words?: Word[] }> = ({ line, start = 2, speech = 60, words: said }) => {
+export const Caption: React.FC<{ line: Line; start?: number; speech?: number; words?: Word[]; len?: number }> = ({ line, start = 2, speech = 60, words: said, len = 9999 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const words = line.text.split(" ");
@@ -152,9 +158,12 @@ export const Caption: React.FC<{ line: Line; start?: number; speech?: number; wo
   const key = (w: string) => KEY_WORDS.test(w);
   const isX = line.speaker === "ximena";
   const enter = interpolate(frame, [0, 8], [24, 0], { ...clamp, easing: ease });
+  // the box fades in on the cut and out just before the next one, so captions never pop
+  const boxIn = interpolate(frame, [0, 6], [0, 1], { ...clamp, easing: ease });
+  const boxOut = interpolate(frame, [len - 6, len - 1], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 360, pointerEvents: "none" }}>
-      <div style={{ transform: `translateY(${enter}px)`, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+      <div style={{ transform: `translateY(${enter + (1 - boxOut) * 12}px)`, opacity: Math.min(boxIn, boxOut), display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         {isX && (
           <div
             style={{
@@ -179,8 +188,7 @@ export const Caption: React.FC<{ line: Line; start?: number; speech?: number; wo
             maxWidth: 900,
             padding: "22px 36px 26px",
             borderRadius: 30,
-            background: isX ? "rgba(6, 82, 92, 0.78)" : "rgba(6, 28, 32, 0.62)",
-            backdropFilter: "blur(18px) saturate(1.3)",
+            background: isX ? "rgba(6, 82, 92, 0.92)" : "rgba(6, 28, 32, 0.8)",
             border: "1.5px solid rgba(155,230,217,.18)",
             color: C.white,
             fontFamily: FONT,

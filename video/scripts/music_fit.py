@@ -20,7 +20,7 @@ SEAM_NEAR = 45.0  # tăietura: în groove, înainte de outro
 
 def total_seconds() -> float:
     audio = json.loads((ROOT / "src/audio.json").read_text())
-    return sum(max(90 if i == len(audio) - 1 else 66, a["frames"] + 18) for i, a in enumerate(audio)) / 30
+    return sum(max(90 if i == len(audio) - 1 else 66, a["frames"] + 18, a.get("hold", 0)) for i, a in enumerate(audio)) / 30
 
 
 def main() -> None:

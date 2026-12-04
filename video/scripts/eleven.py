@@ -39,9 +39,11 @@ def env() -> dict:
     return out
 
 
-def tts(key: str, voice: str, text: str, speaker: str, prev: str | None, nxt: str | None) -> dict:
-    body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS[speaker]}
-    # frazele vecine ale aceluiași vorbitor: intonația curge ca într-o singură lectură
+def tts(key: str, voice: str, text: str, speaker: str, prev: str | None, nxt: str | None, settings: dict | None = None, model: str | None = None) -> dict:
+    body = {"text": text, "model_id": model or MODEL, "voice_settings": {**SETTINGS[speaker], **(settings or {})}}
+    # frazele vecine ale aceluiași vorbitor: intonația curge ca într-o singură lectură (v3 nu le primește)
+    if model and "v3" in model:
+        prev = nxt = None
     if prev:
         body["previous_text"] = prev
     if nxt:
@@ -74,13 +76,13 @@ def words_of(al: dict) -> list[dict]:
             cur["end"] = e
     if cur:
         out.append(cur)
-    return out
+    return [w for w in out if not (w["text"].startswith("[") and w["text"].endswith("]"))]
 
 
-def cut(src: Path, dst: Path, start: float, end: float) -> None:
+def cut(src: Path, dst: Path, start: float, end: float, gain_db: float = 0.0) -> None:
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ss", f"{start:.3f}", "-to", f"{end:.3f}",
-         "-ar", "44100", "-b:a", "160k", str(dst)],
+         "-af", f"volume={gain_db}dB", "-ar", "44100", "-b:a", "160k", str(dst)],
         check=True,
     )
 
@@ -133,7 +135,7 @@ def main() -> None:
         nxt = said(i + 1) if i + 1 < len(lines) and lines[i + 1]["speaker"] == speaker else None
         src, al = raw / f"{n:02d}.mp3", raw / f"{n:02d}.json"
         if not reprocess:
-            d = tts(key, voices[speaker], said(i), speaker, prev, nxt)
+            d = tts(key, voices[speaker], said(i), speaker, prev, nxt, ln.get("settings"), ln.get("model"))  # a line may carry its own voice settings and model
             src.write_bytes(base64.b64decode(d["audio_base64"]))
             al.write_text(json.dumps(d["alignment"], ensure_ascii=False))
         ws = words_of(json.loads(al.read_text()))
@@ -141,12 +143,13 @@ def main() -> None:
         start = max(0.0, lead - HEAD)
         end = min(duration(src), trail + TAIL)
         f = out_dir / f"{n:02d}.mp3"
-        cut(src, f, start, end)
+        cut(src, f, start, end, ln.get("gain_db", 0.0))  # a louder take (eleven_v3) is brought down to the others
         secs = duration(f)
         meta[i] = {
             "file": f"audio/{f.name}",
             "seconds": round(secs, 3),
             "frames": round(secs * FPS),
+            **({"hold": ln["hold"]} if "hold" in ln else {}),  # the shot lasts at least this many frames
             "words": [{"text": w["text"], "start": round(max(0.0, w["start"] - start), 3),
                        "end": round(min(secs, max(0.0, w["end"] - start)), 3)} for w in ws],
         }

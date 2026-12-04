@@ -24,7 +24,7 @@ def shot_starts() -> tuple[list[int], int]:
     starts, f = [], 0
     for i, a in enumerate(audio):
         starts.append(f)
-        f += max(90 if i == len(audio) - 1 else 66, a["frames"] + 4 + 14)
+        f += max(90 if i == len(audio) - 1 else 66, a["frames"] + 4 + 14, a.get("hold", 0))
     return starts, f
 
 

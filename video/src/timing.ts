@@ -12,7 +12,8 @@ export const TIMINGS: ShotTiming[] = (() => {
   let from = 0;
   return audio.map((a, i) => {
     const isLast = i === audio.length - 1;
-    const len = isLast ? Math.max(LAST_HOLD, a.frames + VO_DELAY + TAIL) : Math.max(MIN, a.frames + VO_DELAY + TAIL);
+    const hold = (a as { hold?: number }).hold ?? 0; // a shot can be held longer (lines.json "hold"), e.g. to keep the music's cues in place
+    const len = Math.max(isLast ? LAST_HOLD : MIN, a.frames + VO_DELAY + TAIL, hold);
     const t: ShotTiming = { from, len, speech: a.frames, file: a.file, words: (a as { words?: Word[] }).words };
     from += len;
     return t;

@@ -116,7 +116,9 @@ export const Phone: React.FC<{
   const body = useRoundedBox(0.78, 1.6, 0.14, 0.07, 0.025);
   const glass = useRoundedPlane(0.7, 1.52, 0.11);
   const card = useRoundedPlane(0.62, 0.3, 0.05);
-  const jitter = buzz && frame % 18 < 9 ? Math.sin(frame * 2.7) * 0.018 : 0;
+  // a buzz in bursts: a smooth swell in and out (no hard on/off) at a rate the 30 fps can show
+  const burst = buzz ? Math.max(0, Math.sin((frame % 24) / 24 * Math.PI * 2)) ** 1.5 : 0;
+  const jitter = Math.sin(frame * 1.9) * 0.012 * burst;
   const bars = 21;
   const screenColor = new THREE.Color(C.night).lerp(new THREE.Color(screen ?? "#0b3a40"), on);
   return (

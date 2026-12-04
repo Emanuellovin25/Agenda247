@@ -2,7 +2,7 @@ import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { BG, C } from "../theme";
-import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
+import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop, useShotLen } from "../components/common";
 import { Phone, Stage3D, useRoundedBox } from "../components/three";
 
 const nightBg = BG.night;
@@ -36,9 +36,10 @@ const Tray: React.FC = () => {
 
 export const S14: React.FC = () => {
   const frame = useCurrentFrame();
+  const len = useShotLen();
   const on = prog(frame, 8, 14);
-  const camY = interpolate(frame, [0, 90], [2.2, 2.8], clamp);
-  const camZ = interpolate(frame, [0, 90], [3.4, 2.6], clamp);
+  const camY = interpolate(frame, [0, len], [2.2, 2.8], clamp);
+  const camZ = interpolate(frame, [0, len], [3.4, 2.6], clamp);
   return (
     <Scene bg={`radial-gradient(100% 70% at 50% 45%, #f4f7f7 0%, #d8e1e0 100%)`}>
       <Stage3D cam={[0.3, camY, camZ]} lookAt={[0.3, 0, 0.1]} fov={38}>
@@ -189,7 +190,8 @@ export const S16: React.FC = () => {
 /* 17 · Ninguna llamada sin contestar */
 export const S17: React.FC = () => {
   const frame = useCurrentFrame();
-  const z = interpolate(frame, [0, 90], [5.2, 4.5], clamp);
+  const len = useShotLen();
+  const z = interpolate(frame, [0, len], [5.2, 4.5], clamp);
   const zero = usePop(14);
   return (
     <Scene bg={nightBg}>

@@ -28,7 +28,7 @@ export const Explainer: React.FC = () => (
           <ShotMotion i={i} len={t.len}>
             <Shot />
           </ShotMotion>
-          <Caption line={LINES[i]} start={VO_DELAY} speech={t.speech} words={t.words} />
+          <Caption line={LINES[i]} start={VO_DELAY} speech={t.speech} words={t.words} len={t.len} />
           <Sequence from={VO_DELAY} layout="none">
             <Audio src={staticFile(t.file)} />
           </Sequence>

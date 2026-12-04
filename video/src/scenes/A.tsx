@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { BG, C } from "../theme";
-import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
+import { Chip, Rings, Scene, Tilt, clamp, ease, prog, usePop, useShotLen } from "../components/common";
 import { Phone, Stage3D } from "../components/three";
 
 const nightBg = BG.night;
@@ -14,7 +14,8 @@ const Dot: React.FC<{ color: string; size?: number }> = ({ color, size = 18 }) =
 /* 1 · El teléfono suena mientras atiendes */
 export const S01: React.FC = () => {
   const frame = useCurrentFrame();
-  const z = interpolate(frame, [0, 90], [5.4, 4.7], clamp);
+  const len = useShotLen();
+  const z = interpolate(frame, [0, len], [5.4, 4.7], clamp);
   const label = usePop(8);
   return (
     <Scene bg={nightBg}>
@@ -165,15 +166,18 @@ const Arrow = () => (
 /* 3 · Contesta Ximena (voz real) */
 export const S03: React.FC = () => {
   const frame = useCurrentFrame();
-  const second = frame >= 78;
-  const z = second ? interpolate(frame, [78, 160], [3.3, 3.0], clamp) : interpolate(frame, [0, 78], [4.9, 4.4], clamp);
+  // one continuous camera move: wide on the phone, then an eased push to the close-up (no cut inside the shot)
+  const k = interpolate(frame, [62, 96], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const lerp = (p: number, q: number) => p + (q - p) * k;
+  const zWide = interpolate(frame, [0, 62], [4.9, 4.5], clamp);
+  const zClose = interpolate(frame, [96, 160], [3.3, 3.0], clamp);
+  const z = zWide + (zClose - zWide) * k;
   const on = prog(frame, 0, 8);
   const secs = Math.floor(frame / 30);
-  const punch = second ? interpolate(frame, [78, 86], [1.05, 1], { ...clamp, easing: ease }) : 1;
   return (
-    <Scene bg={nightBg} style={{ transform: `scale(${punch})` }}>
-      <Stage3D cam={second ? [0.15, 0.2, z] : [0, 0.15, z]} lookAt={second ? [0, 0.2, 0] : [0, 0, 0]} night>
-        <Phone position={[0, 0.12, 0]} rotation={second ? [-0.05, 0.22, -0.03] : [-0.12, -0.28, 0.04]} scale={0.88} on={on} wave={on} screen="#0e4a50" />
+    <Scene bg={nightBg}>
+      <Stage3D cam={[lerp(0, 0.15), lerp(0.15, 0.2), z]} lookAt={[0, lerp(0, 0.2), 0]} night>
+        <Phone position={[0, 0.12, 0]} rotation={[lerp(-0.12, -0.05), lerp(-0.28, 0.22), lerp(0.04, -0.03)]} scale={0.88} on={on} wave={on} screen="#0e4a50" />
       </Stage3D>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 190 }}>
         <Chip dark>
@@ -234,7 +238,8 @@ export const S04: React.FC = () => {
 /* 5 · Es Ximena, recepcionista con IA */
 export const S05: React.FC = () => {
   const frame = useCurrentFrame();
-  const ry = interpolate(frame, [0, 90], [-0.7, 0.45], clamp);
+  const len = useShotLen();
+  const ry = interpolate(frame, [0, len], [-0.7, 0.45], clamp);
   const bob = Math.sin(frame * 0.08) * 0.04;
   const card = usePop(14);
   return (

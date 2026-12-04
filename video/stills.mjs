@@ -16,7 +16,7 @@ const starts = [];
 let from = 0;
 audio.forEach((a, i) => {
   starts.push(from);
-  from += Math.max(i === audio.length - 1 ? 90 : 66, a.frames + 4 + 14);
+  from += Math.max(i === audio.length - 1 ? 90 : 66, a.frames + 4 + 14, a.hold ?? 0);
 });
 for (let i = 0; i < starts.length; i++) {
   if (only && !only.includes(i + 1)) continue;

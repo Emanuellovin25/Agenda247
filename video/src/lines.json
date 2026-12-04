@@ -9,7 +9,15 @@
   },
   {
     "speaker": "ximena",
-    "text": "Consultorio Dental Sonrisa, habla Ximena. ¿En qué le puedo ayudar?"
+    "text": "Consultorio Dental Sonrisa, habla Ximena. ¿En qué le puedo ayudar?",
+    "tts": "[cheerful] ¡Consultorio Dental Sonrisa! Habla Ximena, ¿en qué le puedo ayudar?",
+    "settings": {
+      "stability": 0.5,
+      "style": 0.0
+    },
+    "model": "eleven_v3",
+    "gain_db": -5,
+    "hold": 150
   },
   {
     "speaker": "narrador",

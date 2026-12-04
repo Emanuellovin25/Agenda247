@@ -85,58 +85,59 @@
   },
   {
     "file": "audio/03.mp3",
-    "seconds": 4.49,
-    "frames": 135,
+    "seconds": 3.76,
+    "frames": 113,
+    "hold": 150,
     "words": [
       {
-        "text": "Consultorio",
-        "start": 0.0,
-        "end": 0.709
+        "text": "¡Consultorio",
+        "start": 0.251,
+        "end": 0.48
       },
       {
         "text": "Dental",
-        "start": 0.756,
-        "end": 1.139
+        "start": 0.537,
+        "end": 0.88
       },
       {
-        "text": "Sonrisa,",
-        "start": 1.22,
-        "end": 1.952
+        "text": "Sonrisa!",
+        "start": 0.94,
+        "end": 1.6
       },
       {
-        "text": "habla",
-        "start": 2.01,
-        "end": 2.3
+        "text": "Habla",
+        "start": 1.68,
+        "end": 2.0
       },
       {
-        "text": "Ximena.",
-        "start": 2.358,
-        "end": 2.857
+        "text": "Ximena,",
+        "start": 2.04,
+        "end": 2.56
       },
       {
-        "text": "¿En",
-        "start": 3.101,
-        "end": 3.38
+        "text": "¿en",
+        "start": 2.6,
+        "end": 2.72
       },
       {
         "text": "qué",
-        "start": 3.449,
-        "end": 3.542
+        "start": 2.74,
+        "end": 2.8
       },
       {
         "text": "le",
-        "start": 3.6,
-        "end": 3.681
+        "start": 2.827,
+        "end": 2.88
       },
       {
         "text": "puedo",
-        "start": 3.728,
-        "end": 3.937
+        "start": 2.933,
+        "end": 3.2
       },
       {
         "text": "ayudar?",
-        "start": 3.96,
-        "end": 4.49
+        "start": 3.248,
+        "end": 3.76
       }
     ]
   },

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BG, C } from "../theme";
-import { Chip, Scene, Tilt, clamp, ease, prog, usePop } from "../components/common";
+import { Chip, Scene, Tilt, clamp, ease, prog, usePop, useShotLen } from "../components/common";
 import { Stage3D, useRoundedBox } from "../components/three";
 
 const lightBg = BG.light;
@@ -429,7 +429,8 @@ const CalendarGrid: React.FC = () => {
 
 export const S12: React.FC = () => {
   const frame = useCurrentFrame();
-  const x = interpolate(frame, [0, 90], [-0.9, 0.5], clamp);
+  const len = useShotLen();
+  const x = interpolate(frame, [0, len], [-0.9, 0.5], clamp);
   return (
     <Scene bg={lightBg}>
       <Stage3D cam={[x * 0.8, 1.7, 4.6]} lookAt={[0, -0.15, 0]} fov={40}>

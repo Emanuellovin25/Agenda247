@@ -45,6 +45,8 @@ python3 scripts/eleven.py --reprocess   # refă tăierea din voce/raw, fără cr
 npm run render
 ```
 
+Un rând din `src/lines.json` își poate da propriile setări: `settings` (stabilitate, stil), `model`, `tts` (textul rostit, cu indicații ca `[cheerful]`), `gain_db` (volum) și `hold` (lungimea minimă a cadrului, în cadre). Replica Ximenei (rândul 3) folosește `eleven_v3` cu `[cheerful]`, ca să sune vie; e coborâtă cu 5 dB la nivelul celorlalte și ținută la 150 de cadre, ca muzica să rămână pe loc. Variantele mai calme stau în `voce/03-calm.mp3` și `voce/03-v2-lively.mp3`.
+
 Fișierele brute (sunetul netăiat și timpii literelor) rămân în `voce/raw/`, în afara git. Vechiul `scripts/tts.py` (edge-tts, gratuit) încă merge, dar scrie `audio.json` fără timpi pe cuvânt.
 
 ## Muzica și efectele
