@@ -31,5 +31,5 @@ Tot de completat:
 
 - **Domeniul canonic.** În `index.html` e `<link rel="canonical">` comentat; trebuie pus domeniul final, iar `og:url` adăugat.
 - **`share.jpg`.** Acum e o captură a hero-ului; se poate înlocui cu o imagine de 1200×630.
-- **Fotografia din secțiunea „Llamadas perdidas”.** E temporară: `assets/img/photo-f190774262*.jpg`, un dentist în timpul unei proceduri, de pe Wikimedia Commons, CC BY-SA 4.0 (creditul e în `credits.html`). De înlocuit cu o fotografie proprie.
+- **Fotografia din secțiunea „Llamadas perdidas”.** Fațada unui cabinet „DENTISTA” din Dolores Hidalgo, Guanajuato: `assets/img/photo-mx-dentista*.jpg`, de Juan Carlos Fonseca Mata pe Wikimedia Commons, CC BY-SA 4.0 (creditul e în `credits.html`). Se poate înlocui cu o fotografie proprie.
 - **Datele din machetele UI sunt ilustrative, nu reale:** prețurile $700 și $3,500, numerele mascate („55 ···· 3381”) și inițialele pacienților.
