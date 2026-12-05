@@ -390,6 +390,32 @@
         <option>Megacable</option><option>AT&amp;T</option><option>Movistar</option><option>Otra</option>
       </select>
     </div>
+    <fieldset>
+      <legend>¿Es el número que aparece en Google?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="google" value="Sí" checked><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="google" value="No, aparece otro"><span>No, aparece otro</span></label>
+        <label class="chip"><input type="radio" name="google" value="No sé"><span>No sé</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="google_num">Número que aparece en Google <span class="opt">(si es otro)</span></label>
+      <input id="google_num" name="google_num" type="tel" inputmode="tel" placeholder="55 1234 5678" data-phone data-optional-phone>
+      <p class="err">Escriba un número de 10 dígitos o déjelo vacío.</p>
+    </div>
+    <fieldset>
+      <legend>¿Tienen conmutador (varias líneas o extensiones)?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="conmutador" value="No" checked><span>No</span></label>
+        <label class="chip"><input type="radio" name="conmutador" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="conmutador" value="No sé"><span>No sé</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="conmutador_admin">¿Quién administra el conmutador? <span class="opt">(opcional)</span></label>
+      <input id="conmutador_admin" name="conmutador_admin" type="text" placeholder="Nombre y teléfono del técnico o proveedor">
+      <p class="hint">Con esa persona configuramos que las llamadas pasen al asistente.</p>
+    </div>
     <div class="field">
       <label for="wa_clinica">WhatsApp del consultorio <span class="opt">(si es otro número)</span></label>
       <input id="wa_clinica" name="wa_clinica" type="tel" inputmode="tel" placeholder="55 1234 5678" data-phone data-optional-phone>
@@ -677,7 +703,7 @@
       [5, 'Reglas', lines([['Urgencias', d.urgencia], ['Transferir llamadas a', d.transferir], ['Citas el mismo día', d.mismodia], ['Anticipo', d.anticipo], ['Cancelaciones', d.cancelar]])],
       [6, 'Preguntas', lines([['Preguntas frecuentes', d.faq && '\n' + d.faq], ['Nunca decir', d.nunca]])],
       [7, 'Asistente', lines([['Nombre', d.asistente], ['Voz', d.voz], ['Trato', d.trato], ['Saludo', d.saludo]])],
-      [8, 'Teléfono', lines([['Número', d.telefono], ['Tipo', d.tipo], ['Compañía', d.compania], ['WhatsApp consultorio', d.wa_clinica], ['Recordatorios', list(d.recordatorios)], ['Reseñas', d.resenas]])],
+      [8, 'Teléfono', lines([['Número', d.telefono], ['Tipo', d.tipo], ['Compañía', d.compania], ['Es el de Google', d.google], ['Número en Google', d.google_num], ['Conmutador', d.conmutador], ['Administra el conmutador', d.conmutador_admin], ['WhatsApp consultorio', d.wa_clinica], ['Recordatorios', list(d.recordatorios)], ['Reseñas', d.resenas]])],
       [9, 'Datos fiscales', lines([['Razón social', d.razon], ['RFC', (d.rfc || '').toUpperCase()], ['Aviso de privacidad', d.privacidad], ['Avisar grabación', d.grabacion ? 'Sí' : 'No']])]
     ];
   }
